@@ -1,0 +1,45 @@
+{
+    "name": "seat3dmap/seat3dmap-php",
+    "description": "Framework-agnostic PHP SDK for the Seat3DMap API: verify holds, book seats, manage events and verify webhooks.",
+    "type": "library",
+    "license": "MIT",
+    "homepage": "https://seat3dmap.com",
+    "keywords": ["seat3dmap", "tickets", "seat map", "seat selection", "3d", "psr-18", "symfony", "codeigniter", "slim"],
+    "authors": [
+        {
+            "name": "Seat3DMap"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "psr/http-client": "^1.0",
+        "psr/http-factory": "^1.0",
+        "psr/http-message": "^1.1 || ^2.0"
+    },
+    "require-dev": {
+        "guzzlehttp/psr7": "^2.6",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0"
+    },
+    "suggest": {
+        "ext-curl": "Used by the built-in transport when no PSR-18 client is passed and Guzzle is not installed.",
+        "guzzlehttp/guzzle": "Used as the default transport when it is installed."
+    },
+    "autoload": {
+        "psr-4": {
+            "Seat3DMap\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Seat3DMap\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
