@@ -58,7 +58,10 @@ use Seat3DMap\Exceptions\SeatUnavailableException;
 
 // When your payment provider confirms the payment:
 try {
-    $booking = $seatmap->holds->book($order->hold_id, ['order_ref' => (string) $order->id], "order-{$order->id}");
+    $booking = $seatmap->holds->book($order->hold_id, [
+        'order_ref' => (string) $order->id,
+        'seat_ids' => array_column($order->seats, 'id'), // the seats they paid for
+    ], "order-{$order->id}");
     $order->markBooked($booking['id']);
 } catch (HoldExpiredException | SeatUnavailableException $e) {
     refund($order); // the seats are gone: $e->errorCode, $e->seatIds
@@ -134,9 +137,9 @@ The route must check that the person is one of your site's administrators, becau
 
 | Resource | Methods |
 | --- | --- |
-| `venues` | `list($params)`, `get($id)`, `getLayout($venueId, $layoutId)` |
+| `venues` | `list($params)`, `get($id)`, `getLayout($venueId, $layoutId)`, `listSeats($venueId, $layoutId)`, `putSeatCodes($venueId, $layoutId, $seats, dryRun: false)` |
 | `events` | `list($params)`, `create($params, $idempotencyKey)`, `get($id)`, `update($id, $params)`, `updatePrices($id, ['gold' => 22000])`, `stats($id, $tz)`, `delete($id)`, `putImage($id, $image)`, `deleteImage($id)`, `getSeats($id)`, `updateSeats($id, $params, $idempotencyKey)` |
-| `holds` | `list($params)`, `get($id)`, `release($id)`, `extend($id, ['minutes' => 5], $idempotencyKey)`, `book($id, ['order_ref' => ..., 'metadata' => [...]], $idempotencyKey)` |
+| `holds` | `list($params)`, `get($id)`, `release($id)`, `extend($id, ['minutes' => 5], $idempotencyKey)`, `book($id, ['order_ref' => ..., 'seat_ids' => [...], 'metadata' => [...]], $idempotencyKey)` |
 | `bookings` | `list($params)`, `get($id)`, `cancel($id, $idempotencyKey)` |
 | `webhookEndpoints` | `list()`, `create(['url' => ..., 'events' => [...]])`, `update($id, ['enabled' => false])`, `delete($id)`, `test($id, $type)`, `deliveries($id, $params)` |
 | `adminSessions` | `create(['permissions' => [...], 'expires_in' => 3600, 'language' => 'he', 'theme' => 'dark'])` |

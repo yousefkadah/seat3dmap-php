@@ -65,7 +65,7 @@ final class ClientTest extends TestCase
     public function testHoldsBookPostsAJsonBodyWithTheIdempotencyKey(): void
     {
         $http = new MockHttpClient(MockHttpClient::json(['id' => 'bkg_1', 'hold_id' => 'hld_01JF9A2', 'status' => 'confirmed'], 201));
-        $booking = self::client($http)->holds->book('hld_01JF9A2', ['order_ref' => 'A-1001'], 'order-1001');
+        $booking = self::client($http)->holds->book('hld_01JF9A2', ['order_ref' => 'A-1001', 'seat_ids' => ['OC-1-1']], 'order-1001');
 
         self::assertSame('bkg_1', $booking['id']);
         $request = $http->requests[0];
@@ -73,7 +73,7 @@ final class ClientTest extends TestCase
         self::assertSame('https://seat3dmap.com/v1/holds/hld_01JF9A2/book', (string) $request->getUri());
         self::assertSame('order-1001', $request->getHeaderLine('Idempotency-Key'));
         self::assertSame('application/json', $request->getHeaderLine('Content-Type'));
-        self::assertSame(['order_ref' => 'A-1001'], self::body($http));
+        self::assertSame(['order_ref' => 'A-1001', 'seat_ids' => ['OC-1-1']], self::body($http));
     }
 
     public function testEmptyParamsAreSentAsAJsonObjectAndCancelSendsNoBody(): void
@@ -216,6 +216,20 @@ final class ClientTest extends TestCase
         self::client($http)->venues->getLayout('ven/1', 'lay 2');
 
         self::assertSame('https://seat3dmap.com/v1/venues/ven%2F1/layouts/lay%202', (string) $http->requests[0]->getUri());
+    }
+
+    public function testSeatCodesAreSentWhole(): void
+    {
+        $http = new MockHttpClient(MockHttpClient::json(['seats' => []]), MockHttpClient::json(['saved' => false]));
+        $client = self::client($http);
+        $client->venues->listSeats('ven_1', 'lay_1');
+        $report = $client->venues->putSeatCodes('ven_1', 'lay_1', [['seat_id' => 'A-1-1', 'external_id' => 'T1']], dryRun: true);
+
+        self::assertSame('https://seat3dmap.com/v1/venues/ven_1/layouts/lay_1/seats', (string) $http->requests[0]->getUri());
+        self::assertSame('PUT', $http->requests[1]->getMethod());
+        self::assertSame('https://seat3dmap.com/v1/venues/ven_1/layouts/lay_1/seat-codes', (string) $http->requests[1]->getUri());
+        self::assertSame('{"dry_run":true,"seats":[{"seat_id":"A-1-1","external_id":"T1"}]}', (string) $http->requests[1]->getBody());
+        self::assertFalse($report['saved']);
     }
 
     public function testAnEmptyIdIsRefusedBeforeAnyRequest(): void

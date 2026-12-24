@@ -53,9 +53,11 @@ class Holds extends Resource
     /**
      * POST /v1/holds/{hold_id}/book: after the payment succeeds. Pass your order id as the
      * idempotency key: the request is then retried safely, and repeating it returns the first
-     * booking. On HoldExpiredException or SeatUnavailableException, refund the buyer.
+     * booking. seat_ids are the seats the buyer paid for: the hold's other seats go back on sale;
+     * left out, every seat in the hold is booked. On HoldExpiredException or
+     * SeatUnavailableException, refund the buyer.
      *
-     * @param array{order_ref?: string, metadata?: array<string, string>} $params
+     * @param array{order_ref?: string, seat_ids?: list<string>, metadata?: array<string, string>} $params
      *
      * @return array<string, mixed> The booking: {id, event_id, hold_id, order_ref, status, seats, total, currency, ...}
      */

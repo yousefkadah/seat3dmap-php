@@ -39,4 +39,33 @@ class Venues extends Resource
     {
         return $this->client->request('GET', '/v1/venues/'.self::id($venueId).'/layouts/'.self::id($layoutId)) ?? [];
     }
+
+    /**
+     * GET /v1/venues/{venue_id}/layouts/{layout_id}/seats: every seat, as your organization has the
+     * hall, with its printed names (row_label, seat_label) and your own code (external_id).
+     *
+     * @return array<string, mixed> {capacity: int, numbers: string, sections: list, seats: list}
+     */
+    public function listSeats(string $venueId, string $layoutId): array
+    {
+        return $this->client->request('GET', '/v1/venues/'.self::id($venueId).'/layouts/'.self::id($layoutId).'/seats') ?? [];
+    }
+
+    /**
+     * PUT /v1/venues/{venue_id}/layouts/{layout_id}/seat-codes: your own code for each seat, which
+     * comes back as external_id in holds, bookings and webhooks. Send the whole list: a seat that
+     * isn't in it has no code afterwards. Each line has external_id and either seat_id, or section,
+     * row and seat as they're printed. The answer lists everything that doesn't match; $dryRun only
+     * compares, which is all a test key can do.
+     *
+     * @param list<array<string, mixed>> $seats
+     *
+     * @return array<string, mixed> {saved: bool, counts: array, missing: list, unknown: list, ...}
+     */
+    public function putSeatCodes(string $venueId, string $layoutId, array $seats, bool $dryRun = false): array
+    {
+        $path = '/v1/venues/'.self::id($venueId).'/layouts/'.self::id($layoutId).'/seat-codes';
+
+        return $this->client->request('PUT', $path, [], ['dry_run' => $dryRun, 'seats' => array_values($seats)]) ?? [];
+    }
 }
