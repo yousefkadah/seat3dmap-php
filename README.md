@@ -129,7 +129,7 @@ echo json_encode($seatmap->adminSessions->create(['language' => 'he'])); // as i
 </script>
 ```
 
-The route must check that the person is one of your site's administrators, because the session can change the site's events and bookings. `create()` takes `permissions` (one to four of `reports`, `events`, `bookings` and `site`; all four when left out), `expires_in` (300 to 43200 seconds, default 3600), `language` and `theme` (without them, the person chooses). The admin calls `getSession` a minute before the session ends. The token is a secret: never log it or put it in a URL.
+The route must check that the person is one of your site's administrators, because the session can change the site's events and bookings. `create()` takes `permissions` (any of `reports`, `events`, `bookings` and `site`, which are the four you get when it's left out, and `halls` and `publish_halls`, which have to be named: the hall editor, and publishing in it, for halls that all your sites share), `expires_in` (300 to 43200 seconds, default 3600), `language` and `theme` (without them, the person chooses). The admin calls `getSession` a minute before the session ends. The token is a secret: never log it or put it in a URL.
 
 ## API
 

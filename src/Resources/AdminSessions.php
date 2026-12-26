@@ -12,7 +12,8 @@ class AdminSessions extends Resource
      * administrators, and hand the answer to the browser's Seat3DMap.renderAdmin() as it is. The
      * token is a secret: never log it or put it in a URL. Never retried.
      *
-     * permissions: 1 to 4 of reports, events, bookings and site; all four when left out.
+     * permissions: reports, events, bookings and site, all four when left out; and halls and
+     * publish_halls, which have to be named (the hall editor, and publishing in it).
      * expires_in: 300 to 43200 seconds, default 3600. Without language or theme, the person chooses.
      *
      * @param array{permissions?: list<string>, expires_in?: int, language?: string, theme?: string} $params

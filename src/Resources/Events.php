@@ -29,7 +29,9 @@ class Events extends Resource
      *                                     stage_setup (band, orchestra, dj, standup, lecture, empty),
      *                                     tier_rules, accessible_release_at (when the accessible places
      *                                     open to everyone; by default seven days before the start),
-     *                                     blocked_seat_ids, reserved_seats, metadata...
+     *                                     blocked_seat_ids, reserved_seats (saved seats; a group with
+     *                                     a code is on sale to the buyers who have it, from
+     *                                     sale_starts_at until release_at), metadata...
      *
      * @return array<string, mixed>
      */
@@ -140,9 +142,10 @@ class Events extends Resource
 
     /**
      * PATCH /v1/events/{event_id}/seats: mark seats sold (box office), blocked or available. All
-     * seats change together or none do.
+     * seats change together or none do. group, a saved seat group's id, sells its seats for it, or
+     * gives them back to it.
      *
-     * @param array{seat_ids: list<string>, status: string, reason?: string} $params
+     * @param array{seat_ids: list<string>, status: string, reason?: string, group?: string} $params
      *
      * @return array<string, mixed>
      */

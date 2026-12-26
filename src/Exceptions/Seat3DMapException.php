@@ -46,6 +46,7 @@ class Seat3DMapException extends RuntimeException
         'idempotency_conflict' => ConflictException::class,
         'event_not_on_sale' => ConflictException::class,
         'seat_numbers_unconfirmed' => ConflictException::class,
+        'hall_changed' => ConflictException::class,
         'rate_limited' => RateLimitException::class,
         'internal_error' => ServerException::class,
     ];

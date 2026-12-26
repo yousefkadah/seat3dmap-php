@@ -1,3 +1,9 @@
+## 0.3.0
+
+- Saved seats can be sold with a code: `code`, `sale_starts_at` and `release_at` on a group of `reserved_seats`, for a club's or an agent's own block or a presale for members. A seat bought with the code has `group` on holds, bookings and webhooks, `events->stats()` reports every group, and `events->updateSeats()` takes `group` to sell a group's seats from your own system.
+- `adminSessions->create()` documents the permissions `halls` and `publish_halls`: the hall editor in your own admin.
+- `hall_changed` (409) is a `ConflictException`.
+
 ## 0.2.0
 
 - `venues->listSeats()` gives every seat of a hall with its printed names, and `venues->putSeatCodes()` loads your own code for each seat and reports what doesn't match.
